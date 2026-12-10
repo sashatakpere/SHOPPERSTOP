@@ -1,0 +1,133 @@
+
+/* Main layout */
+.placeorder {
+    display: flex;
+    align-items:start;
+    justify-content: space-between;
+    gap: 60px;
+    margin: 60px 10%;
+}
+
+/* Left section - Delivery Information */
+.placeorder-left {
+    width: 100%;
+    max-width: 550px;
+}
+
+.placeorder-left .title {
+    font-size: 28px;
+    font-weight: 600;
+    color: #171717;
+    margin-bottom: 30px;
+}
+
+.placeorder-left input {
+    width: 100%;
+    padding: 13px 15px;
+    margin-bottom: 15px;
+    border: 1px solid #c5c5c5;
+    border-radius: 4px;
+    outline-color: #ff4141;
+    font-size: 15px;
+    color: #5c5c5c;
+    box-sizing: border-box;
+}
+
+.placeorder-left input::placeholder {
+    color: #999;
+}
+
+/* First name + Last name, City + State, etc. */
+.multi-fields {
+    display: flex;
+    gap: 15px;
+}
+
+.multi-fields input {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Right section - Cart Totals */
+.placeorder-right {
+    width: 100%;
+    max-width: max(40%,500px);
+}
+
+.placeorder-right .cartitems-total {
+    padding: 25px;
+    border: 1px solid #e3e3e3;
+    border-radius: 8px;
+    background: #fff;
+}
+
+.placeorder-right .cartitems-total h1 {
+    font-size: 25px;
+    font-weight: 600;
+    margin-bottom: 25px;
+    color: #171717;
+}
+
+.placeorder-right .cartitems-total-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 15px 0;
+    color: #5c5c5c;
+    font-size: 16px;
+}
+
+.placeorder-right .cartitems-total-item h3 {
+    color: #171717;
+    font-size: 18px;
+}
+
+.placeorder-right hr {
+    border: none;
+    height: 1px;
+    background: #e2e2e2;
+}
+
+/* Payment button */
+.placeorder-right button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 25px;
+    background: #ff4141;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.placeorder-right button:hover {
+    background: #e83232;
+}
+
+/* Responsive design */
+@media (max-width: 900px) {
+    .placeorder {
+        margin: 40px 5%;
+        gap: 30px;
+    }
+}
+
+@media (max-width: 650px) {
+    .placeorder {
+        flex-direction: column;
+        margin: 30px 5%;
+        gap: 35px;
+    }
+
+    .placeorder-left,
+    .placeorder-right {
+        max-width: 100%;
+    }
+
+    .placeorder-left .title {
+        font-size: 24px;
+    }
+}
