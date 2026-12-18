@@ -1,16 +1,29 @@
+
 import React, { useEffect, useState } from 'react'
 import './NewCollections.css'
 // import new_collections from '../Assets/new_collections'
 import Item from '../Item/Item'
+
 const NewCollections = () => {
 
+  const backend_url = "https://shopperstop-backend.onrender.com";
   const [new_collections,setNew_collection] = useState([]);
 
   useEffect(()=>{
-     fetch('http://localhost:4000/newcollections')
+     fetch(`${backend_url}/newcollections`)
      .then((response)=>response.json())
-     .then((data)=>setNew_collection(data))
+     .then((data)=>{
+        const updatedProducts = data.map((item)=>({
+          ...item,
+          image: item.image.replace(
+            "http://localhost:4000",
+            backend_url
+          )
+        }));
+        setNew_collection(updatedProducts);
+     });
   },[])
+
   return (
     <div className='new-collections'>
        <h1>NEW COLLECTIONS</h1>
