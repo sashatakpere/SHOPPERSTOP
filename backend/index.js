@@ -1,5 +1,5 @@
 require('dotenv').config();
-const port = 4000;//port for express
+const port = process.env.PORT || 4000;//port for express
 const express = require("express");//using express create our app instance
 const app = express();
 const mongoose = require("mongoose");
