@@ -20,9 +20,18 @@ const ShopContextProvider = (props) => {
     const [cartItems, setCartItems] = useState(getDefaultCart());
 
     useEffect(()=>{
-        fetch(`${backend_url}/allproducts`)
-        .then((response)=>response.json())
-        .then((data)=>setAll_Product(data))
+    fetch(`${backend_url}/allproducts`)
+    .then((response)=>response.json())
+    .then((data)=>{
+        const updatedProducts = data.map((item)=>({
+            ...item,
+            image: item.image.replace(
+                "http://localhost:4000",
+                backend_url
+            )
+        }));
+        setAll_Product(updatedProducts);
+    })
 
         if(localStorage.getItem('auth-token')){
             fetch(`${backend_url}/getcart`,{
