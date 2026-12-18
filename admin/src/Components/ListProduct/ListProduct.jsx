@@ -1,6 +1,8 @@
+
 import React, { useEffect, useState } from 'react'
 import './ListProduct.css'
 import cross_icon from '../../assets/cross_icon.png'
+
 const ListProduct = () => {
 
      const backend_url = "https://shopperstop-backend.onrender.com";
@@ -9,7 +11,16 @@ const ListProduct = () => {
      const fetchInfo = async ()=>{
         await fetch(`${backend_url}/allproducts`)
         .then((res)=>res.json())
-        .then((data)=>{setAllProducts(data)});
+        .then((data)=>{
+            const updatedProducts = data.map((item)=>({
+                ...item,
+                image: item.image.replace(
+                    "http://localhost:4000",
+                    backend_url
+                )
+            }));
+            setAllProducts(updatedProducts);
+        });
      }
 
      useEffect(()=>{
@@ -49,7 +60,7 @@ const ListProduct = () => {
                  <p>${product.old_price}</p>
                  <p>${product.new_price}</p>
                  <p>{product.category}</p>
-                 <img onClick={()=>{remove_product(product.id)}} className='listproduct-remove-icon'src={cross_icon} alt="" />
+                 <img onClick={()=>{remove_product(product.id)}} className='listproduct-remove-icon' src={cross_icon} alt="" />
             </div>
             <hr />
             </>
