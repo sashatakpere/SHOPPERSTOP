@@ -14,17 +14,18 @@ const getDefaultCart = ()=>{
 }
 
 const ShopContextProvider = (props) => {
-
+        
+    const backend_url = "https://shopperstop-backend.onrender.com";
     const [all_product,setAll_Product] = useState([]);
     const [cartItems, setCartItems] = useState(getDefaultCart());
 
     useEffect(()=>{
-        fetch('http://localhost:4000/allproducts')
+        fetch(`${backend_url}/allproducts`)
         .then((response)=>response.json())
         .then((data)=>setAll_Product(data))
 
         if(localStorage.getItem('auth-token')){
-            fetch('http://localhost:4000/getcart',{
+            fetch(`${backend_url}/getcart`,{
                 method:'POST',
                 headers:{
                     Accept:'application/form-data',
@@ -42,7 +43,7 @@ const ShopContextProvider = (props) => {
     const addToCart = (itemId) =>{
         setCartItems((prev)=>({...prev, [itemId]:prev[itemId]+1}))
         if(localStorage.getItem('auth-token')){
-            fetch('http://localhost:4000/addtocart',{
+            fetch(`${backend_url}/addtocart`,{
                 method:'POST',
                 headers:{
                     Accept:'application/form-data',
@@ -59,7 +60,7 @@ const ShopContextProvider = (props) => {
      const removeFromCart = (itemId) =>{
         setCartItems((prev)=>({...prev, [itemId]:prev[itemId]-1}));
         if(localStorage.getItem('auth-token')){
-            fetch('http://localhost:4000/removefromcart',{
+            fetch(`${backend_url}/removefromcart`,{
                 method:'POST',
                 headers:{
                     Accept:'application/form-data',
