@@ -10,8 +10,11 @@ const cors = require("cors");
 // const { log } = require("console");
 // const { type } = require("os");
 
+app.use(cors({
+    origin: "https://shopperstop-frontend.onrender.com"
+}));
+
 app.use(express.json());
-app.use(cors());
 
 //database connection with MongoDB
 mongoose.connect(process.env.MONGODB_URI)
