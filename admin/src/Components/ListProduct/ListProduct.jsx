@@ -3,11 +3,11 @@ import './ListProduct.css'
 import cross_icon from '../../assets/cross_icon.png'
 const ListProduct = () => {
 
-
+     const backend_url = "https://shopperstop-backend.onrender.com";
      const [allproducts,setAllProducts] = useState([]);
 
      const fetchInfo = async ()=>{
-        await fetch('http://localhost:4000/allproducts')
+        await fetch(`${backend_url}/allproducts`)
         .then((res)=>res.json())
         .then((data)=>{setAllProducts(data)});
      }
@@ -17,7 +17,7 @@ const ListProduct = () => {
      },[])
 
      const remove_product = async (id)=>{
-      await fetch('http://localhost:4000/removeproduct',{
+      await fetch(`${backend_url}/removeproduct`,{
         method: 'POST',
         headers:{
           Accept:'application/json',
