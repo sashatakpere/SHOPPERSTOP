@@ -1,17 +1,29 @@
+
 import React, { useEffect, useState } from 'react'
 import './Popular.css'
 // import data_product from '../Assets/data'
 import Item from '../Item/Item'
+
 const Popular = () => {
 
-
+  const backend_url = "https://shopperstop-backend.onrender.com";
   const [popularProducts,setPopularProducts] = useState([]);
 
   useEffect(()=>{
-     fetch('http://localhost:4000/popularinwomen')
+     fetch(`${backend_url}/popularinwomen`)
      .then((response)=>response.json())
-     .then((data)=>setPopularProducts(data));
+     .then((data)=>{
+        const updatedProducts = data.map((item)=>({
+          ...item,
+          image: item.image.replace(
+            "http://localhost:4000",
+            backend_url
+          )
+        }));
+        setPopularProducts(updatedProducts);
+     });
   },[])
+
   return (
     <div className='popular'>
        <h1>POPULAR IN WOMEN</h1>
