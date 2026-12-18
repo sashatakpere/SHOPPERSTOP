@@ -1,7 +1,10 @@
+
 import React, { useState } from 'react'
 import './CSS/LoginSignup.css'
 
 const LoginSignup = () => {
+
+  const backend_url = "https://shopperstop-backend.onrender.com";
 
   const [state,setState] = useState("Login");
   const [formData,setFormData] = useState({
@@ -17,7 +20,7 @@ const LoginSignup = () => {
   const login = async () =>{
       console.log("Login Function Executed",formData);
       let responseData;
-      await fetch('http://localhost:4000/login',{
+      await fetch(`${backend_url}/login`,{
         method: 'POST',
         headers:{
           Accept:'application/form-data',
@@ -33,10 +36,11 @@ const LoginSignup = () => {
         alert(responseData.errors)
       }
   }
+
   const signup = async () =>{
       console.log("Signup Function Executed",formData);
       let responseData;
-      await fetch('http://localhost:4000/signup',{
+      await fetch(`${backend_url}/signup`,{
         method: 'POST',
         headers:{
           Accept:'application/form-data',
